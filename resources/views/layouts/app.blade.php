@@ -10,15 +10,15 @@
     <aside id="sidebar" class="flex w-56 shrink-0 flex-col bg-slate-900 p-4 text-white">
         <h1 class="mb-6 text-2xl font-bold">GajiKu</h1>
         @php
+            // '#' = halaman dibuat pada tahap berikutnya
             $menus = auth()->user()->isAdmin()
-                ? ['Dashboard Admin', 'Kelola Pengguna', 'Ubah Password']
-                : ['Dashboard', 'Periode Gaji', 'Catatan', 'Ubah Password'];
+                ? ['Dashboard Admin' => 'admin.dashboard', 'Kelola Pengguna' => null, 'Ubah Password' => 'password.edit']
+                : ['Dashboard' => 'dashboard', 'Periode Gaji' => null, 'Catatan' => null, 'Ubah Password' => 'password.edit'];
         @endphp
         <nav class="space-y-1 text-sm">
-            @foreach ($menus as $menu)
-                {{-- tautan selain dashboard diisi pada tahap berikutnya --}}
-                <a href="{{ $loop->first ? route('dashboard') : '#' }}"
-                   class="block rounded px-3 py-2 {{ $loop->first ? 'bg-blue-600' : 'hover:bg-slate-700' }}">{{ $menu }}</a>
+            @foreach ($menus as $label => $route)
+                <a href="{{ $route ? route($route) : '#' }}"
+                   class="block rounded px-3 py-2 {{ $route && request()->routeIs($route) ? 'bg-blue-600' : 'hover:bg-slate-700' }}">{{ $label }}</a>
             @endforeach
         </nav>
         <form method="POST" action="{{ route('logout') }}" class="mt-auto">
@@ -27,12 +27,17 @@
         </form>
     </aside>
     <div class="min-w-0 flex-1">
-        <header class="flex items-center justify-between border-b bg-white px-6 py-3">
+        <header class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3">
             <button type="button" aria-label="Sembunyikan menu"
                     onclick="document.getElementById('sidebar').classList.toggle('hidden')">&#9776;</button>
             <span class="text-sm text-slate-600">{{ auth()->user()->name }}</span>
         </header>
-        <main class="p-6">@yield('content')</main>
+        <main class="p-6">
+            @if (session('success'))
+                <p class="mb-4 rounded bg-green-100 p-3 text-sm text-green-700">{{ session('success') }}</p>
+            @endif
+            @yield('content')
+        </main>
     </div>
 </body>
 </html>
