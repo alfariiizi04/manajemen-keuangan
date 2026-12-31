@@ -13,12 +13,12 @@
             // '#' = halaman dibuat pada tahap berikutnya
             $menus = auth()->user()->isAdmin()
                 ? ['Dashboard Admin' => 'admin.dashboard', 'Kelola Pengguna' => null, 'Ubah Password' => 'password.edit']
-                : ['Dashboard' => 'dashboard', 'Periode Gaji' => null, 'Catatan' => null, 'Ubah Password' => 'password.edit'];
+                : ['Dashboard' => 'dashboard', 'Periode Gaji' => 'periods.index', 'Catatan' => 'transactions.index', 'Ubah Password' => 'password.edit'];
         @endphp
         <nav class="space-y-1 text-sm">
             @foreach ($menus as $label => $route)
                 <a href="{{ $route ? route($route) : '#' }}"
-                   class="block rounded px-3 py-2 {{ $route && request()->routeIs($route) ? 'bg-blue-600' : 'hover:bg-slate-700' }}">{{ $label }}</a>
+                   class="block rounded px-3 py-2 {{ $route && request()->routeIs($route, str_replace('.index', '.*', $route)) ? 'bg-blue-600' : 'hover:bg-slate-700' }}">{{ $label }}</a>
             @endforeach
         </nav>
         <form method="POST" action="{{ route('logout') }}" class="mt-auto">

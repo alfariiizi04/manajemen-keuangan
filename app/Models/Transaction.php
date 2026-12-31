@@ -7,7 +7,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Transaction extends Model
 {
-    protected $fillable = ['pos', 'tanggal', 'nominal', 'keterangan'];
+    public const POS = [
+        'pokok' => 'Kebutuhan Pokok',
+        'tabungan' => 'Tabungan Wajib',
+        'darurat' => 'Dana Darurat',
+        'lainnya' => 'Lainnya dan Keinginan',
+    ];
+
+    protected $fillable = ['salary_period_id', 'pos', 'tanggal', 'nominal', 'keterangan'];
 
     protected function casts(): array
     {
