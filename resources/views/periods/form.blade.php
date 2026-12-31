@@ -20,7 +20,7 @@
         </label>
         @error('tahun') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
     @endif
-    <label class="block text-sm font-semibold">Gaji (Rp, tanpa titik)
+    <label class="block text-sm font-semibold">Gaji (<span class="rupiah">Rp</span>)
         <input type="number" name="gaji" min="1" value="{{ old('gaji', $period ? (int) $period->gaji : '') }}" required class="mt-1 w-full rounded border bg-white px-3 py-2 font-normal">
     </label>
     @error('gaji') <p class="text-sm text-red-600">{{ $message }}</p> @enderror

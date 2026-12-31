@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\SalaryPeriodController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\UserController;
 use App\Http\Middleware\CheckAccount;
 use App\Http\Middleware\CheckRole;
 use Illuminate\Support\Facades\Route;
@@ -22,15 +24,14 @@ Route::middleware(['auth', CheckAccount::class])->group(function () {
     Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
     Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
 
-    Route::get('/dashboard', function () {
-        return auth()->user()->isAdmin()
-            ? redirect()->route('admin.dashboard')
-            : view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // khusus admin
     Route::middleware(CheckRole::class . ':admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+        Route::get('/dashboard', [UserController::class, 'dashboard'])->name('dashboard');
+        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        Route::patch('/users/{user}/status', [UserController::class, 'toggle'])->name('users.status');
+        Route::patch('/users/{user}/password', [UserController::class, 'reset'])->name('users.password');
     });
 
     // khusus pengguna: periode gaji dan catatan

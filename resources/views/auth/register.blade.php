@@ -12,5 +12,5 @@
     @endforeach
     <button class="w-full rounded bg-blue-600 py-2 font-semibold text-white hover:bg-blue-700">Daftar</button>
 </form>
-<p class="mt-4 text-sm">Sudah punya akun? <a href="{{ route('login') }}" class="text-blue-600">Masuk</a></p>
+<p class="cursor-pointer mt-4 text-sm">Sudah punya akun? <a href="{{ route('login') }}" class="text-blue-600">Masuk</a></p>
 @endsection

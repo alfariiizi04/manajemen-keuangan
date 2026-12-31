@@ -12,7 +12,7 @@
         @php
             // '#' = halaman dibuat pada tahap berikutnya
             $menus = auth()->user()->isAdmin()
-                ? ['Dashboard Admin' => 'admin.dashboard', 'Kelola Pengguna' => null, 'Ubah Password' => 'password.edit']
+                ? ['Dashboard Admin' => 'admin.dashboard', 'Kelola Pengguna' => 'admin.users.index', 'Ubah Password' => 'password.edit']
                 : ['Dashboard' => 'dashboard', 'Periode Gaji' => 'periods.index', 'Catatan' => 'transactions.index', 'Ubah Password' => 'password.edit'];
         @endphp
         <nav class="space-y-1 text-sm">
